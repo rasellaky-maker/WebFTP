@@ -66,7 +66,18 @@
     border:3px double var(--night); border-radius:.5rem; padding:1.1rem 1.8rem; }
   .chest:active { transform:scale(.96); }
   #giftText { display:none; margin-top:1.6rem; text-align:left; }
-  #giftText.on { display:block; }
+  #giftText.on { display:block; animation:pop .6s ease-out both; }
+  @keyframes pop { from { opacity:0; transform:translateY(1rem) scale(.96); } to { opacity:1; transform:none; } }
+  #giftText h3 { font-family:"Palatino Linotype", Palatino, Georgia, serif; font-size:clamp(1.5rem, 6.5vw, 2rem);
+    color:var(--coral); margin:0 0 .8rem; line-height:1.15; }
+  .gift-photo { position:relative; aspect-ratio:4/5; max-width:18rem; margin:0 auto 1.1rem; background:var(--deep);
+    border:4px solid var(--brass); border-radius:.3rem; overflow:hidden; box-shadow:0 5px 0 rgba(0,0,0,.28); transform:rotate(-1.5deg); }
+  .gift-photo .ph { position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:1rem;
+    color:var(--brass); font-family:Georgia, serif; font-style:italic; }
+  .gift-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #giftText p { margin:0 0 .8rem; }
+  #giftText p:last-child { margin-bottom:0; }
+  #giftText .sign { font-family:Georgia, serif; font-style:italic; color:var(--coral); text-align:right; margin-top:1rem; }
   .btn:focus-visible, .chest:focus-visible { outline:3px solid var(--foam); outline-offset:3px; }
 
   footer { position:relative; text-align:center; padding:3rem 1.2rem calc(3rem + env(safe-area-inset-bottom, 0px));
@@ -107,7 +118,7 @@
     .hang:nth-child(4) { right:calc(1vw + 3.6rem); --drop:62vh; }
   }
 
-  @media (prefers-reduced-motion: reduce) { .wave, .anchor, .pic { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .wave, .anchor, .pic, #giftText.on { animation:none; } }
 </style>
 </head>
 <body>
@@ -154,17 +165,28 @@
 <section class="page photos">
   <h2>Память о плавании</h2>
   <div class="ropes">
-    <figure class="hang"><div class="pic"><div class="frame"><span class="ph">фото 1</span><img src="photo1.jpg" alt="" onerror="this.style.display='none'"></div><figcaption>фото 1</figcaption></div></figure>
-    <figure class="hang"><div class="pic"><div class="frame"><span class="ph">фото 2</span><img src="photo2.jpg" alt="" onerror="this.style.display='none'"></div><figcaption>фото 2</figcaption></div></figure>
-    <figure class="hang"><div class="pic"><div class="frame"><span class="ph">фото 3</span><img src="photo3.jpg" alt="" onerror="this.style.display='none'"></div><figcaption>фото 3</figcaption></div></figure>
-    <figure class="hang"><div class="pic"><div class="frame"><span class="ph">фото 4</span><img src="photo4.jpg" alt="" onerror="this.style.display='none'"></div><figcaption>фото 4</figcaption></div></figure>
+    <figure class="hang"><div class="pic"><div class="frame"><span class="ph">фото 1</span><img src="foto1.jpg" alt="" onerror="this.style.display='none'"></div><figcaption>фото 1</figcaption></div></figure>
+    <figure class="hang"><div class="pic"><div class="frame"><span class="ph">фото 2</span><img src="foto2.jpg" alt="" onerror="this.style.display='none'"></div><figcaption>фото 2</figcaption></div></figure>
+    <figure class="hang"><div class="pic"><div class="frame"><span class="ph">фото 3</span><img src="foto3.jpg" alt="" onerror="this.style.display='none'"></div><figcaption>фото 3</figcaption></div></figure>
+    <figure class="hang"><div class="pic"><div class="frame"><span class="ph">фото 4</span><img src="foto4.jpg" alt="" onerror="this.style.display='none'"></div><figcaption>фото 4</figcaption></div></figure>
   </div>
 </section>
 
 <section class="page gift">
   <h2>Сундук с сокровищами</h2>
   <button class="chest" id="giftBtn">открыть сундук</button>
-  <div id="giftText" class="card"><p>Здесь будет твой главный подарок или тёплые слова лично от меня.</p></div>
+  <div id="giftText" class="card" aria-live="polite">
+    <h3>С днём рождения, <span class="name">Влад</span>! 🎉</h3>
+    <!-- Место для фото: положи файл gift.jpg рядом с index.html -->
+    <div class="gift-photo"><span class="ph">место для фото<br>(gift.jpg)</span><img src="gift.jpg" alt="" onerror="this.style.display='none'"></div>
+    <p>Поздравляю, капитан! Ещё один год пройден, а корабль всё на плаву. Это уже достижение.</p>
+    <p>Желаю тебе попутного ветра в учёбе, в делах и в жизни. Пусть каждая цель, которую ты поставишь, достигается быстрее, чем ты успеешь о ней как следует подумать.</p>
+    <p>Пусть будет больше крутых людей рядом, больше смеха и больше историй, которые потом вспоминают за столом. А все штормы пусть обходят тебя стороной.</p>
+    <p>Спасибо, что ты есть и что с тобой можно и поржать, и всерьёз поговорить. Ты отличный друг. С праздником!</p>
+    <!-- Сюда можно добавить ссылку на главный подарок:
+    <p><a class="btn" href="ССЫЛКА">забрать подарок</a></p> -->
+    <p class="sign">Твой друг ⚓</p>
+  </div>
 </section>
 
 <div class="stripes" aria-hidden="true"></div>
@@ -201,7 +223,10 @@
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) burst(110);
 
   document.getElementById("giftBtn").onclick = () => {
-    document.getElementById("giftText").classList.add("on");
+    const t = document.getElementById("giftText");
+    t.classList.add("on");
+    document.getElementById("giftBtn").textContent = "сундук открыт! ещё раз?";
+    t.scrollIntoView({ behavior:"smooth", block:"center" });
     burst(200);
     if (navigator.vibrate) navigator.vibrate([100, 60, 100]);
   };
