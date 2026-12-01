@@ -4,54 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080b10">
-  <title>Download the client — StockPilot</title>
-  <meta name="description" content="Download the StockPilot client.">
+  <title>Download StockPilot — Windows, Linux & macOS clients</title>
+  <meta name="description" content="Download the StockPilot client: WinForms desktop app and console client for Windows, console client for Linux (amd64 and arm64) and macOS (Apple Silicon). Version, format and installation steps for every build.">
   <link rel="stylesheet" href="styles/style.css">
-  <noscript><style>.page-loader{display:none}</style></noscript>
-  
   <link rel="icon" type="image/svg+xml" href="imgs/stockpilot-icon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="imgs/stockpilot-icon-32.png">
-  <link rel="apple-touch-icon" href="imgs/stockpilot-icon-180.png">
-
   <script src="scripts/loader.js"></script>
 </head>
 <body>
   <div class="page-loader" id="pageLoader" role="status" aria-live="polite">
     <div class="loader-mark"><span class="loader-orbit"></span><span class="loader-orbit loader-orbit-two"></span><img class="loader-logo-img" src="imgs/stockpilot-icon.svg" alt="" width="84" height="84"></div>
-    <div class="loader-word">Stock<span class="brand-accent">Pilot</span></div>
-    <div class="loader-bar" aria-hidden="true"></div>
-    <span class="sr-only">Loading…</span>
+    <div class="loader-word">Stock<span class="brand-accent">Pilot</span></div><div class="loader-bar" aria-hidden="true"></div>
   </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="StockPilot — home"><span class="brand-mark"><img src="imgs/stockpilot-icon.svg" alt="" width="36" height="36"></span><span>Stock<span class="brand-accent">Pilot</span></span></a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="index.html#market">Market</a><a href="index.html#advantages">Features</a><a href="index.html#start">Get started</a><a href="comments.html">Community</a>
-      </nav>
-      <div class="header-actions"><a class="header-comments" href="comments.html" aria-label="Community" title="Community"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
-        <a class="header-button" href="index.html#market">Market overview <span>↗</span></a>
-        <nav class="lang-switch" aria-label="Language">
-          <a href="download.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a>
-          <a href="de/download.html" hreflang="de" lang="de" title="Deutsch">DE</a>
-          <a href="ru/download.html" hreflang="ru" lang="ru" title="Русский">RU</a>
-        </nav>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="start-section download-section">
-      <div class="container"><div class="start-panel"><div class="start-content"><div class="section-kicker">CLIENT</div><h1 class="download-title">Download the StockPilot client.</h1><p>Get the StockPilot client and keep an eye on the market right from your own device.</p>
-        <div class="start-actions">
-          <!-- TODO: положи сюда настоящий файл клиента (downloads/StockPilot-Client.zip) или замени ссылку -->
-          <a class="button button-primary" href="downloads/StockPilot-Client.zip" download>Download client <span>↓</span></a>
-          <a class="button button-secondary" href="index.html">Back to the site</a>
-        </div></div>
-        <div class="start-decoration" aria-hidden="true"><div class="start-ring"></div><img class="start-symbol" src="imgs/stockpilot-icon.svg" alt="" width="100" height="100"><span class="start-star star-one">✳</span><span class="start-star star-two">✳</span></div></div></div>
-    </section>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark"><img src="imgs/stockpilot-icon.svg" alt="" width="36" height="36"></span><span>Stock<span class="brand-accent">Pilot</span></span></a>
+    <nav class="main-nav" aria-label="Navigation"><a href="index.html#market">Market</a><a href="index.html#advantages">Features</a><a href="index.html#start">Get started</a></nav>
+    <div class="header-actions"><nav class="lang-switch" aria-label="Language"><a href="download.html" hreflang="en" aria-current="true">EN</a><a href="de/download.html" hreflang="de">DE</a><a href="ru/download.html" hreflang="ru">RU</a></nav></div>
+  </div></header>
+  <main class="dl-page" id="dlApp" data-lang="en">
+    <div class="container" style="padding:72px 0"><noscript><p>Enable JavaScript to see all builds, or download a package directly: <a class="dl-link" href="https://github.com/rasellaky-maker/StockPilot/releases/download/v1.0.0/console-stock-pilot_1.0.0_amd64.deb">Linux amd64</a> · <a class="dl-link" href="https://github.com/rasellaky-maker/StockPilot/releases/download/v1.0.0/console-stock-pilot_1.0.0_arm64.deb">Linux arm64</a> · <a class="dl-link" href="https://github.com/rasellaky-maker/StockPilot/releases/download/v1.0.0/StockPilot-Console_1.0.0_macOS-arm64.zip">macOS arm64</a> · <a class="dl-link" href="https://github.com/rasellaky-maker/StockPilot/releases/download/v1.0.0/StockPilot-Console_1.0.0_win-arm64.zip">Windows arm64</a></p></noscript></div>
   </main>
-
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><img src="imgs/stockpilot-icon.svg" alt="" width="36" height="36"></span><span>Stock<span class="brand-accent">Pilot</span></span></a><p>© <span id="currentYear"></span> StockPilot. Digital asset overview.</p><a class="footer-link" href="index.html#market">To the market ↑</a></div></footer>
-</body>
-</html>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><img src="imgs/stockpilot-icon.svg" alt="" width="36" height="36"></span><span>Stock<span class="brand-accent">Pilot</span></span></a><p>© <span id="currentYear"></span> StockPilot client downloads · Official GitHub release</p><a class="footer-link" href="index.html">Back to site ↑</a></div></footer>
+  <script src="scripts/download.js"></script>
+</body></html>
